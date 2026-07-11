@@ -780,6 +780,30 @@
               <p class="hint" id="file-status">支援 PDF 與 Word .docx。舊版 .doc 檔建議先另存成 .docx 或 PDF 後再上傳。</p>
             </div>
           </div>
+          <div class="field">
+            <label>快速體驗範例</label>
+            <div class="file-loader" style="background: var(--surface-2); border: 1px dashed var(--line); padding: 12px; border-radius: 8px;">
+              <div class="actions" style="display: flex; gap: 8px; flex-wrap: wrap; align-items: center;">
+                <select id="sample-select" style="flex: 1; min-width: 200px; padding: 6px; border-radius: 4px; border: 1px solid var(--line); background: var(--surface); color: var(--text);">
+                  <option value="">-- 選擇未修飾之草稿範例 --</option>
+                  <option value="01">1. 課程學習成果 (光合作用色素層析)</option>
+                  <option value="02">2. 多元表現 (班級風紀股長心得)</option>
+                  <option value="03">3. 升學自傳 (個人成長背景與學習歷程)</option>
+                  <option value="04">4. 學習歷程自述 (學習反思與就讀動機)</option>
+                  <option value="05">5. 自主學習計畫與成果 (自學 Python 基礎)</option>
+                  <option value="06">6. 探究與實作成果 (彈簧常數與溫度關係)</option>
+                  <option value="07">7. 讀書計畫 (大學四年學習與能力成長規劃)</option>
+                  <option value="08">8. 未來發展規劃 (畢業後職涯目標與生涯展望)</option>
+                  <option value="09">9. 多元表現綜整心得 (高中三年活動與成長反思)</option>
+                </select>
+                <button type="button" class="accent" style="padding: 6px 12px;" onclick="loadBuiltinSample()">一鍵載入草稿</button>
+                <button type="button" class="ghost" style="padding: 6px 12px;" onclick="downloadSampleWord()">下載範例 Word</button>
+              </div>
+              <p class="hint" style="margin-top: 6px; font-size: 0.85em; color: var(--muted);">
+                選擇任一範例將會自動填入「檔案類型、學校、科系、想凸顯能力、佐證素材」與「原始草稿」，讓您直接體驗本機快速診斷或產生 AI 修飾提示詞。
+              </p>
+            </div>
+          </div>
           <div class="note small" id="pdf-visual-summary">尚未建立 PDF 圖文檢核。上傳 PDF 後可檢視原檔，並檢查文字、圖片、圖表、表格與自述是否互相支撐。</div>
           <div class="field">
             <label for="main-text">原始草稿</label>
@@ -1251,6 +1275,148 @@
       }
     ];
 
+    const BUILTIN_SAMPLES = {
+      "01": {
+        portfolioType: "課程學習成果",
+        fileName: "01_課程學習成果範例_光合作用色素層析.docx",
+        universityName: "國立臺灣大學",
+        departmentName: "生命科學系",
+        abilityOptions: ["實驗設計", "觀察紀錄", "資料分析", "反思修正"],
+        evidenceOptions: ["實驗紀錄", "實驗照片", "數據表", "反思心得"],
+        targetAbilities: "植物色素吸收光能機制、丙酮色素提取法",
+        evidenceNotes: "本組實驗菠菜葉層析紙記錄表及分光光度計吸收光譜",
+        draft: `這學期在生物課上，我們做了一個光合作用色素層析的實驗。老師說這個實驗很重要，可以讓我們了解植物是如何吸收光能的。我們這組的同學一起準備了菠菜葉、研缽、展開液和層析紙。
+
+實驗步驟是我們先把菠菜葉放在研缽裡面，加入一點丙酮，然後用力研磨，直到葉子變成深綠色的汁液。接著，我們用毛細管把色素點在層析紙的起始線上，點了好幾次讓顏色深一點。然後把層析紙放到裝有展開液的燒杯裡，注意不要讓展開液碰到色素點。
+
+等了幾分鐘後，我們看到色素開始往上升，分成了好幾層顏色，有黃綠色、藍綠色、黃色和橙色。這就是不同的色素。這次實驗我們做得蠻成功的，大家都分工合作，有人磨葉子，有人畫線。我覺得這個實驗很有趣，讓我親眼看到了光合作用的色素，也學到了團隊合作的默契，希望以後還能做更多類似的生物實驗。`
+      },
+      "02": {
+        portfolioType: "多元表現",
+        fileName: "02_多元表現範例_班級幹部心得.docx",
+        universityName: "國立政治大學",
+        departmentName: "政治學系",
+        abilityOptions: ["溝通表達", "團隊合作", "領導規劃", "反思修正"],
+        evidenceOptions: ["幹部證明", "教師回饋", "同儕回饋", "反思心得"],
+        targetAbilities: "衝突調解、同理心溝通、班級秩序管理",
+        evidenceNotes: "班會會議紀錄、班導師風紀評語",
+        draft: `高二這一年，我擔任了班上的風紀股長。這是我第一次當風紀，心裡其實有點緊張，因為我知道這不是一個容易討好的工作。我的主要職責是每天早上和午休時間維持班上的秩序，還有上課時提醒吵鬧的同學安靜，不要影響老師上課和想聽課的同學。
+
+剛開始的時候，我遇到了很多困難。每次午休有人在講話，我去請他們安靜，有些同學就會覺得我太愛管閒事，甚至對我擺臉色。這讓我心裡很難受，接收到負面回應。不過，我還是堅持做下去，後來我盡量用比較溫和的口氣去跟他們說，大家也就比較配合了。
+
+擔任風紀股長這一年，我學到了很多，像是做事情要有責任感，不能因為怕得罪人就不去做該做的事。同時，我也學到要怎麼跟同學溝通。雖然過程很辛苦，但看到班上的秩序在我的管理下有所改善，最後還得到了秩序獎狀，我覺得這一切的付出都是值得的，也讓我的高中生活變得更有意義。`
+      },
+      "03": {
+        portfolioType: "升學自傳",
+        fileName: "03_升學自傳範例_個人背景.docx",
+        universityName: "國立清華大學",
+        departmentName: "電機工程學系",
+        abilityOptions: ["自主學習", "邏輯推理", "問題解決", "創意思考"],
+        evidenceOptions: ["作品截圖", "作品連結", "自學筆記", "反思心得"],
+        targetAbilities: "電路組裝、基礎程式邏輯、實作精神",
+        evidenceNotes: "家長指導修理家電筆記、機器人社活動紀錄",
+        draft: `我出生在一個溫馨且民主的家庭，父親是一名工程師，母親是一名家庭主婦。從小，父母就很注重我們的教育，鼓勵我們多閱讀、多探索自己的興趣。因為父親的工作關係，我家裡有很多電子零件和工具，我常常看著父親修理家電，這培養了我對機械和電路的好奇心。
+
+在國小和國中時期，我最喜歡的科目就是數學和自然。進入麗山高中後，我選擇了自然組，學習了更多深入的物理和化學知識。在學校裡，我是一個認真負責的學生，上課專心聽講，回家按時寫作業，成績一直保持在班上的中上游。
+
+除了課業之外，我也很喜歡動手操作。我參加過學校的機器人社，在社團裡學習了簡單的程式設計和硬體組裝。這次申請貴系，是因為我覺得貴系在科技教育與實作方面非常有特色，很符合我的興趣，希望未來能在這裡繼續深造，學到實用的專業技能。`
+      },
+      "04": {
+        portfolioType: "學習歷程自述",
+        fileName: "04_學習歷程自述範例_學習反思與動機.docx",
+        universityName: "國立陽明交通大學",
+        departmentName: "電子工程學系",
+        abilityOptions: ["自主學習", "問題解決", "反思修正", "批判思考"],
+        evidenceOptions: ["課堂報告", "修正前後版本", "教師回饋", "反思心得"],
+        targetAbilities: "物理觀念釐清、主動探究、學習方法調適",
+        evidenceNotes: "高中三年段考成績與段考錯題整理筆記",
+        draft: `回顧高中三年，我在學習上經歷了很大的轉變。剛進高一時，我對物理這門學科感到非常吃力，每次考試公式背了很多，但只要題目稍微靈活一點就寫不出來。那時候我常常覺得很挫折，懷疑自己是不是不適合讀物理。看著其他同學輕鬆拿到高分，我心裡壓力很大。
+
+為了改變這個狀況，我開始調整學習方法。我不再只是死記公式，而是試著去理解公式背後的物理意義，並且多做一些觀念性的題目。遇到不懂的地方，我也會主動去問老師或跟同學討論。漸漸地，我發現自己對物理的理解變深了，考試成績也從不及格慢慢進步到及格，甚至在段考中拿到不錯的分數。
+
+這個過程讓我明白，學習遇到瓶頸時不能輕易放棄，而是要找出問題點並加以修正。同時，這也激發了我對物理與工程領域的興趣。我發現自己很喜歡探究事物背後的原理，這也是我想申請貴系的原因。我希望能在大學的專業環境中，繼續發揮這股探究精神，學習更多實用的工程知識，並在未來能將所學應用在解決實際問題上。`
+      },
+      "05": {
+        portfolioType: "自主學習計畫與成果",
+        fileName: "05_自主學習範例_Python自學.docx",
+        universityName: "國立成功大學",
+        departmentName: "資訊工程學系",
+        abilityOptions: ["自主學習", "問題解決", "資料蒐集", "程式設計"],
+        evidenceOptions: ["自主學習計畫", "作品截圖", "作品連結", "反思心得"],
+        targetAbilities: "Python程式語法、邏輯思維、錯誤排查",
+        evidenceNotes: "自主學習計畫書、GitHub 專案原始碼及執行畫面",
+        draft: `在高中的自主學習時間，我為自己規劃了一個「自學 Python 程式設計基礎」的計畫，時程總共是十八週。因為我未來想申請資訊工程相關科系，我知道程式設計是一項不可或缺的基礎能力。在開始之前，我完全沒有任何程式背景，這對我來說是一個很大的挑戰。
+
+我的自學步驟主要是透過網路上的免費教學影片和線上課程，從最基礎的變數、條件判斷、迴圈開始學起。剛開始的幾個星期，我覺得還算順利，可以跟著影片寫出簡單的程式。但是到了中後期，開始接触到函式、列表操作以及物件導向概念時，我就遇到了很大的困難，常常因為語法錯誤而卡住。
+
+面對這些錯誤訊息，我常常要花好幾個小時在網路上搜尋解決方法，或者到 Stack Overflow 網站上看別人的討論。這個過程雖然很痛苦，但當我終於把 bug 解決，看到程式順利執行時，那種成就感是無法言喻的。最後，我利用學到的知識寫出了一個簡單的「班級成績計算與排序系統」作為成果。這次的自主學習不僅讓我學到了 Python 的基本語法，更重要的是培養了我獨立解決問題和邏輯思考的能力。`
+      },
+      "06": {
+        portfolioType: "探究與實作成果",
+        fileName: "06_探究與實作範例_彈簧常數與溫度關係.docx",
+        universityName: "國立臺灣師範大學",
+        departmentName: "物理學系",
+        abilityOptions: ["實驗設計", "資料分析", "邏輯推理", "圖表製作"],
+        evidenceOptions: ["實驗紀錄", "數據表", "統計圖表", "反思心得"],
+        targetAbilities: "胡克定律驗證、溫控實驗設計、Excel擬合分析",
+        evidenceNotes: "探究與實作課堂實驗報告及各溫度彈力數據折線圖",
+        draft: `在高中自然科學探究與實作課程中，我們小組選定的研究主題是「探討彈簧彈性常數與溫度的關係」。一般的物理課本中只提到彈簧拉力符合胡克定律（F=kx），但沒有討論溫度是否會影響彈性常數k。我們想透過實驗來驗證這個問題。
+
+我們設計的實驗步驟是，將一根相同的鋼製彈簧分別放置於冰水（約0度）、室溫水（約25度）和熱水（約80度）中加熱或冷卻，然後固定其一端，另一端掛上不同重量的砝碼（20g、40g、60g、80g、100g），記錄彈簧的伸長量。我們重複做了幾次，並將數據記錄在表格中，畫出F-x關係圖來計算k值。
+
+實驗結果顯示，在不同溫度下算出來的k值非常接近，雖然熱水中的k值好像稍微小了一點點，但因為差別很小，我們不太確定這是不是實驗誤差。我們在報告中推論，溫度在日常範圍內對鋼製彈簧的彈性常數影響並不明顯。這次實驗讓我們體驗到了自己設計步驟、收集數據並做圖表的完整過程，也學會了使用 Excel 來做線性擬合。不過我們也發現實驗中溫度的控制很難保持恆定，這可能是我們需要改進的地方。`
+      },
+      "07": {
+        portfolioType: "讀書計畫",
+        fileName: "07_讀書計畫範例_大學四年學習規劃.docx",
+        universityName: "國立彰化師範大學",
+        departmentName: "工業教育與技術學系",
+        abilityOptions: ["時間管理", "領導規劃", "自主學習", "簡報表達"],
+        evidenceOptions: ["自主學習計畫", "閱讀筆記", "簡報檔", "反思心得"],
+        targetAbilities: "短中長程學習規畫、電子控制系統、實習展望",
+        evidenceNotes: "入學前自我提升書單、大學擬修課表清單",
+        draft: `如果我有幸能夠錄取貴系，我將會好好規劃大學四年的學習時光，妥善分配課業與社團時間，讓自己成為一個具備專業知識與實作能力的科技教育人才。以下是我粗步規劃的讀書計畫：
+
+在近程計畫（入學前到大一上）中，我會利用暑假期間加強自己的英文能力，多閱讀英文科技新聞。大一入學後，我會專注在基礎學科的學習，如普通物理、微積分等，並努力維持好成績，打下紮實的學術基礎。
+
+在中程計畫（大一下到大三）中，我計畫修讀更多專業選修課程，特別是與我感興趣的電子電路與控制系統相關的科目。同時，我也希望在大二時能加入教授的實驗室，參與專題研究，將課堂上學到的理論應用到實際操作中。此外，我也會持續加強英文，準備多益考試。
+
+在遠程計畫（大四）中，我會專注於畢業專題的完成與發表。同時，我也會開始規劃未來的出路，不論是準備報考相關領域的研究所繼續深造，或是尋找業界實習的機會，提早體驗職場環境。我希望透過這四年的規劃，讓自己成為一個有競爭力的專業人才。`
+      },
+      "08": {
+        portfolioType: "未來發展規劃",
+        fileName: "08_未來發展規劃範例_職涯展望.docx",
+        universityName: "國立中興大學",
+        departmentName: "昆蟲學系",
+        abilityOptions: ["自主學習", "研究寫作", "社會關懷", "跨域整合"],
+        evidenceOptions: ["閱讀筆記", "訪談紀錄", "反思心得"],
+        targetAbilities: "昆蟲學應用、農業害蟲防治、生涯地圖規劃",
+        evidenceNotes: "昆蟲研究社田野調查照片、農試所參訪訪談紀錄",
+        draft: `高中時期因為參加了學校的昆蟲研究社，讓我對大自然中種類最繁多的昆蟲世界產生了濃厚的興趣。我常想，昆蟲在生態系中扮演著關鍵的角色，未來如何將昆蟲學的研究應用在農業害蟲防治或是生態保育上，將會是非常重要的課題。因此，我對自己未來的發展規畫有很明確的期待。
+
+大學畢業後，我的中長期目標是希望能進入農業試驗所或是環保署等公家機關，擔任昆蟲與生態相關的研發或檢疫人員。我希望能將大學所學的昆蟲分類學、昆蟲生理學等專業知識，應用在實際的農業害蟲監測與防治上，推廣有機農業，減少化學農藥的使用，為台灣的環境保護盡一份心力。
+
+為了達成這個目標，我計畫在大學畢業後先報考國內昆蟲學研究所，深入探究特定昆蟲的生物防治機制。在研究所期間，我也會積極爭取與農業相關單位的合作專案，累積實務經驗。如果未來有機會，我也希望能夠出國深造，引進國外先進的生態管理觀念。我相信，只要我不斷累積專業能力，未來一定能在昆蟲學的應用領域中發揮所長，實現自己的職涯夢想。`
+      },
+      "09": {
+        portfolioType: "多元表現綜整心得",
+        fileName: "09_多元表現綜整心得範例_三年表現回顧.docx",
+        universityName: "輔仁大學",
+        departmentName: "英文學系",
+        abilityOptions: ["溝通表達", "團隊合作", "反思修正", "社會關懷"],
+        evidenceOptions: ["幹部證明", "活動照片", "服務紀錄", "反思心得"],
+        targetAbilities: "社團跨部門協調、活動企劃與執行、服務學習反思",
+        evidenceNotes: "英文話劇社年度公演海報、淨灘志工參與證書",
+        draft: `回顧高中三年，我除了在課業上努力學習，也積極參與了許多課外活動。對我而言，這些多元表現不僅豐富了我的高中生活，更塑造了我的人格特質。在這些活動中，我最想呈現的能力是「溝通表達」與「團隊合作」。
+
+首先，在社團方面，高二時我擔任了英語話劇社的副社長。當時我們要籌辦年度公演，我負責協調導演、演員和道具組之間的工作。因為大家意見常常不合，我花了很多時間跟各組組長溝通，最後終於順利完成了演出。這次經驗讓我體會到團隊合作中溝通的重要性。
+
+其次，在班級活動上，我曾多次擔任科學實驗課的組長。在做專題時，我負責分配工作，並在組員遇到進度落後時給予協助。這培養了我的領導能力。此外，我也參加過學校舉辦的淨灘志工活動，雖然很累，但看到乾淨的沙灘，讓我覺得為社會服務是一件很有意義的事。
+
+總結來說，高中三年的課外活動讓我學到了課本以外的知識。無論是擔任社團幹部、小組領導者還是志工，都讓我更加了解自己的優缺點。我學會了如何傾聽別人的想法，也學會了在團隊中扮演好自己的角色。這些能力與經驗，將會是我未來進入大學後，面對新挑戰時最寶貴的資產。`
+      }
+    };
+
     const abilityOptions = [
       "自主學習", "問題解決", "資料蒐集", "資料分析", "實驗設計", "觀察紀錄",
       "邏輯推理", "批判思考", "跨域整合", "創意思考", "溝通表達", "團隊合作",
@@ -1375,6 +1541,56 @@
 
       const score = Math.round(Object.values(scores).reduce((sum, value) => sum + value, 0) / rubric.length);
       return { chars: normalized.length, paragraphs: paragraphs.length, warnings, scores, score };
+    }
+
+    function loadBuiltinSample() {
+      const select = document.getElementById("sample-select");
+      const val = select.value;
+      if (!val) {
+        alert("請先選擇一個範例！");
+        return;
+      }
+      const sample = BUILTIN_SAMPLES[val];
+      if (!sample) return;
+
+      document.getElementById("portfolio-type").value = sample.portfolioType;
+      document.getElementById("file-name").value = sample.fileName.replace(".docx", "").replace(/^\d+_[^_]+_/, "");
+      document.getElementById("university-name").value = sample.universityName;
+      document.getElementById("department-name").value = sample.departmentName;
+      document.getElementById("target-abilities").value = sample.targetAbilities;
+      document.getElementById("evidence-notes").value = sample.evidenceNotes;
+      document.getElementById("main-text").value = sample.draft;
+
+      setCheckedValues("ability-option", sample.abilityOptions);
+      setCheckedValues("evidence-option", sample.evidenceOptions);
+
+      updateStats();
+      switchTab("review");
+      
+      if (document.getElementById("prompt-output").textContent !== "尚未產生提示詞。") {
+        buildPrompt();
+      }
+
+      alert(`已載入「${sample.portfolioType}」範例草稿！`);
+    }
+
+    function downloadSampleWord() {
+      const select = document.getElementById("sample-select");
+      const val = select.value;
+      if (!val) {
+        alert("請先選擇一個範例！");
+        return;
+      }
+      const sample = BUILTIN_SAMPLES[val];
+      if (!sample) return;
+
+      const path = `範例檔案/${sample.fileName}`;
+      const link = document.createElement("a");
+      link.href = path;
+      link.download = sample.fileName;
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
     }
 
     async function readUploadedFile() {
@@ -2458,6 +2674,8 @@
       openPdfViewer,
       closePdfViewer,
       readUploadedFile,
+      loadBuiltinSample,
+      downloadSampleWord,
       runPdfVisualReview,
       runLocalReview,
       runDeepPortfolioAnalysis,
